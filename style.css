@@ -1,0 +1,258 @@
+/* ================================ */
+/* 1. Root Variables & Base Styles  */
+/* ================================ */
+
+:root {
+    --color-dark-indigo: #29276d; /* Dark Blue */
+    --color-primary-blue: #00aae4; /* Sky Blue */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #00aae4 0%, #29276d 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* ================================ */
+/* 2. Main Content Area             */
+/* ================================ */
+
+main {
+    background: transparent;
+}
+
+/* ================================ */
+/* 3. Color Utility Classes         */
+/* ================================ */
+
+.color-dark-indigo {
+    color: var(--color-dark-indigo);
+}
+
+.color-primary-blue {
+    color: var(--color-primary-blue);
+}
+
+.bg-dark-indigo {
+    background-color: var(--color-dark-indigo);
+}
+
+.bg-primary-blue {
+    background-color: var(--color-primary-blue);
+}
+
+/* ================================ */
+/* 4. Navigation Styling            */
+/* ================================ */
+
+.nav-link {
+    position: relative;
+    color: var(--color-dark-indigo) !important;
+    padding-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primary-blue) !important;
+}
+
+/* Active state for navigation link */
+.nav-link.active {
+    font-weight: 700;
+    color: var(--color-primary-blue) !important;
+}
+
+/* Active indicator (underline) */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-primary-blue);
+    border-radius: 1.5px;
+    transition: all 0.3s ease;
+}
+
+/* ================================ */
+/* 5. Monogram/Logo Styling         */
+/* ================================ */
+
+.monogram-container {
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease-in-out;
+    cursor: pointer;
+    background: white;
+}
+
+.monogram-container:hover {
+    transform: scale(1.08) rotate(2deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.monogram-container img {
+    transition: all 0.4s ease-in-out;
+}
+
+.monogram-container:hover img {
+    transform: scale(1.05);
+}
+
+/* ================================ */
+/* 6. Card Styling                  */
+/* ================================ */
+
+.card-bg-gradient-1 {
+    background: linear-gradient(135deg, #ffffff 50%, rgba(0, 170, 228, 0.05) 100%);
+}
+
+.card-bg-gradient-2 {
+    background: linear-gradient(90deg, #ffffff 60%, rgba(41, 39, 109, 0.05) 100%);
+}
+
+/* ================================ */
+/* 7. Responsive Design             */
+/* ================================ */
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+    .monogram-container {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.75rem !important;
+    }
+    
+    h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    h3 {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Tablet optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .monogram-container {
+        padding: 1.25rem;
+    }
+}
+
+/* ================================ */
+/* 8. Animation & Transitions       */
+/* ================================ */
+
+.page-content {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================ */
+/* 9. Backdrop Blur Support         */
+/* ================================ */
+
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+    .backdrop-blur-sm {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+}
+
+/* ================================ */
+/* 10. Print Styles                 */
+/* ================================ */
+
+@media print {
+    body {
+        background: white;
+    }
+    
+    nav {
+        display: none;
+    }
+    
+    .monogram-container {
+        box-shadow: none;
+    }
+}
+
+/* ================================ */
+/* 11. Accessibility                */
+/* ================================ */
+
+/* Focus styles for keyboard navigation */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--color-primary-blue);
+    outline-offset: 2px;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ================================ */
+/* 12. Custom Scrollbar             */
+/* ================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary-blue);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-dark-indigo);
+}
+
+/* ================================ */
+/* 13. Selection Styling            */
+/* ================================ */
+
+::selection {
+    background-color: var(--color-primary-blue);
+    color: white;
+}
+
+::-moz-selection {
+    background-color: var(--color-primary-blue);
+    color: white;
+}
